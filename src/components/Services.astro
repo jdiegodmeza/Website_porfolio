@@ -1,0 +1,40 @@
+---
+import { site } from '../data/site';
+const services = [
+  {
+    title: 'For artists & bands',
+    body: 'Photos that show what your set feels like from the front row: the peaks, the jumps, the crowd singing back. Ready for press kits, tour announcements, streaming profiles and your feed.',
+  },
+  {
+    title: 'For venues & promoters',
+    body: 'Coverage that sells the next show. The room, the crowd, the headliner and the sponsor details, shot with one consistent look so your whole season feels like one brand.',
+  },
+  {
+    title: 'Fast, ready to post',
+    body: `Edited selects within ${site.turnaround} of the show, while people are still talking about it. Exported for Instagram feed, stories and press, delivered by private download link and licensed for your promotion.`,
+  },
+];
+---
+<section id="services" class="section section--alt" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What you get</p>
+      <h2 id="services-title">Photos that work as hard as your show</h2>
+    </div>
+    <ul class="services">
+      {services.map((s) => (
+        <li class="service">
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services { list-style: none; padding: 0; display: grid; gap: 40px; }
+  .service { border-top: 2px solid var(--accent); padding-top: 24px; display: grid; gap: 12px; align-content: start; }
+  .service p { color: var(--text-2); max-width: 46ch; }
+  @media (min-width: 768px) { .services { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+</style>

@@ -1,0 +1,58 @@
+---
+import { testimonials } from '../data/testimonials';
+const multiple = testimonials.length > 1;
+---
+{testimonials.length > 0 && (
+<section class="section testimonial" aria-label="What clients say" data-testimonials>
+  <div class="container">
+    {testimonials.map((t, i) => (
+      <figure class="quote" hidden={i !== 0} data-quote aria-roledescription={multiple ? 'slide' : undefined}
+        aria-label={multiple ? `${i + 1} of ${testimonials.length}` : undefined}>
+        <blockquote><p class="display">“{t.quote}”</p></blockquote>
+        <figcaption><span class="quote__name">{t.name}</span><span class="quote__role">{t.role}</span></figcaption>
+      </figure>
+    ))}
+    {multiple && (
+      <div class="quote__nav">
+        <button type="button" class="quote__btn" data-quote-prev aria-label="Previous testimonial">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="quote__btn" data-quote-next aria-label="Next testimonial">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    )}
+  </div>
+</section>
+)}
+
+<style>
+  .quote { display: grid; gap: 28px; max-width: 1100px; }
+  .quote p { font-size: clamp(2rem, 4.6vw, 3.75rem); line-height: 1.08; }
+  figcaption { display: grid; gap: 2px; }
+  .quote__name { font-weight: 600; }
+  .quote__role { color: var(--muted); font-size: .9375rem; }
+  .quote__nav { display: flex; gap: 8px; margin-top: 32px; }
+  .quote__btn {
+    display: grid; place-items: center; width: 48px; height: 48px;
+    background: none; border: 1px solid var(--border-strong); border-radius: var(--radius);
+  }
+  .quote__btn:hover { border-color: var(--text-3); }
+</style>
+
+<script>
+  const root = document.querySelector('[data-testimonials]');
+  const quotes = root ? [...root.querySelectorAll<HTMLElement>('[data-quote]')] : [];
+  if (root && quotes.length > 1) {
+    // Announce changes politely; no auto-rotation.
+    root.querySelector('.container')!.setAttribute('aria-live', 'polite');
+    let i = 0;
+    const go = (d: number) => {
+      quotes[i].hidden = true;
+      i = (i + d + quotes.length) % quotes.length;
+      quotes[i].hidden = false;
+    };
+    root.querySelector('[data-quote-prev]')!.addEventListener('click', () => go(-1));
+    root.querySelector('[data-quote-next]')!.addEventListener('click', () => go(1));
+  }
+</script>

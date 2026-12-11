@@ -1,0 +1,53 @@
+---
+import { site } from '../data/site';
+import { pagePhotos } from '../data/photos';
+import { heroImages, HERO_BREAKPOINT, HERO_SIZES } from '../lib/images';
+const { desktop, mobile } = await heroImages(pagePhotos.heroDesktop, pagePhotos.heroMobile);
+---
+<section class="hero" aria-labelledby="hero-title">
+  <picture class="hero__media">
+    <source media={HERO_BREAKPOINT} type="image/avif" srcset={mobile.avif} sizes={HERO_SIZES} width={mobile.width} height={mobile.height} />
+    <source media={HERO_BREAKPOINT} type="image/webp" srcset={mobile.webp} sizes={HERO_SIZES} width={mobile.width} height={mobile.height} />
+    <source type="image/avif" srcset={desktop.avif} sizes={HERO_SIZES} />
+    <source type="image/webp" srcset={desktop.webp} sizes={HERO_SIZES} />
+    <img src={desktop.fallback} alt={pagePhotos.heroAlt} width={desktop.width} height={desktop.height}
+      fetchpriority="high" loading="eager" decoding="async" />
+  </picture>
+
+  <div class="hero__content container">
+    <p class="eyebrow">Concert &amp; live music photography · {site.city}, {site.country}</p>
+    <h1 id="hero-title">Your show deserves photos people share</h1>
+    <p class="hero__sub">Live coverage for artists, venues and promoters, with edited selects delivered in {site.turnaround}, ready to post while the crowd is still talking about it.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#contact">Check my date</a>
+      <a class="btn btn--secondary" href="#work">See recent shows</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative; display: flex; align-items: flex-end;
+    min-height: 640px; height: calc(100svh - var(--header-h)); max-height: 900px;
+    background: var(--placeholder); overflow: hidden; isolation: isolate;
+  }
+  .hero__media, .hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero__media img { object-fit: cover; object-position: center 30%; }
+  /* Dark bottom scrim so the text stays legible on any photo. */
+  .hero::after {
+    content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(to top, rgb(11 11 12 / .92) 0%, rgb(11 11 12 / .7) 35%, rgb(11 11 12 / 0) 70%);
+  }
+  .hero__content { position: relative; z-index: 1; padding-block: 48px 56px; display: grid; gap: 16px; }
+  .hero h1 { font-size: clamp(2.75rem, 7.5vw, 6rem); max-width: 14ch; }
+  .hero__sub { color: var(--text-2); font-size: clamp(1rem, 1.6vw, 1.1875rem); max-width: 48ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  @media (max-width: 767px) {
+    .hero { height: 640px; max-height: none; }
+    .hero__actions .btn { flex: 1 1 auto; }
+  }
+  @media (min-width: 768px) {
+    .hero { min-height: 720px; }
+    .hero__content { padding-block: 64px 88px; }
+  }
+</style>

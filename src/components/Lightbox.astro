@@ -1,0 +1,52 @@
+<dialog class="lightbox" aria-label="Photo viewer" data-lightbox>
+  <div class="lightbox__stage" data-stage>
+    <picture>
+      <source type="image/avif" sizes="100vw" data-lb-avif />
+      <source type="image/webp" sizes="100vw" data-lb-webp />
+      <img alt="" data-lb-img decoding="async" draggable="false" />
+    </picture>
+  </div>
+  <p class="lightbox__caption"><span data-lb-caption></span> <span class="lightbox__count" data-lb-count></span></p>
+  <button type="button" class="lb-btn lb-close" data-lb-close aria-label="Close viewer">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <button type="button" class="lb-btn lb-prev" data-lb-prev aria-label="Previous photo">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button type="button" class="lb-btn lb-next" data-lb-next aria-label="Next photo">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</dialog>
+
+<style>
+  .lightbox {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+    border: 0; background: rgb(11 11 12 / .97); color: var(--text); overflow: hidden;
+  }
+  .lightbox::backdrop { background: rgb(11 11 12 / .97); }
+  .lightbox[open] { display: grid; grid-template-rows: 1fr auto; }
+  .lightbox__stage {
+    display: grid; place-items: center; min-height: 0; padding: 64px 16px 8px; touch-action: pan-y pinch-zoom;
+  }
+  .lightbox__stage picture { display: contents; }
+  .lightbox__stage img {
+    max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
+    user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none;
+  }
+  .lightbox__caption { padding: 12px 72px 20px; text-align: center; color: var(--text-2); font-size: .9375rem; }
+  .lightbox__count { color: var(--muted); margin-left: 8px; }
+  .lb-btn {
+    position: absolute; display: grid; place-items: center; width: 48px; height: 48px;
+    background: rgb(20 20 22 / .85); border: 1px solid var(--border-strong); border-radius: var(--radius); color: var(--text);
+  }
+  .lb-btn:hover { border-color: var(--text-3); }
+  .lb-close { top: 12px; right: 12px; }
+  .lb-prev, .lb-next { top: 50%; transform: translateY(-50%); }
+  .lb-prev { left: 12px; }
+  .lb-next { right: 12px; }
+  @media (max-width: 767px) {
+    .lb-prev, .lb-next { top: auto; bottom: 10px; transform: none; }
+    .lightbox__stage { padding-inline: 0; }
+  }
+  @media (min-width: 768px) { .lightbox__stage { padding: 72px 88px 8px; } }
+</style>

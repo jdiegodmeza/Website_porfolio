@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import { site } from '../data/site';
+import { pagePhotos } from '../data/photos';
+import { fit } from '../lib/images';
+---
+<section id="about" class="section section--alt" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="about__photo">
+      <Picture src={pagePhotos.about} alt={pagePhotos.aboutAlt} formats={['avif', 'webp']}
+        widths={fit(pagePhotos.about, [480, 720, 960, 1200])} sizes="(min-width: 768px) min(42vw, 600px), 100vw"
+        loading="lazy" decoding="async" />
+    </div>
+    <div class="about__text">
+      <p class="eyebrow">About</p>
+      <h2 id="about-title">I'm {site.name}</h2>
+      <p>I'm a concert photographer based in {site.city}. Before I picked up a camera for a living I worked in live production, so I know how a show runs: when the lights hit, when the set peaks, and where to stand without getting in anyone's way.</p>
+      <p>In the pit I work quietly and stay out of sightlines, for the crowd, the band and the crew. After the show I edit fast and deliver when I say I will, so your photos go out while the night is still fresh.</p>
+      <a class="btn btn--primary" href="#contact">Check my date</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { display: grid; gap: 40px; align-items: center; }
+  .about__photo { background: var(--placeholder); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; }
+  .about__photo :global(picture), .about__photo :global(img) { width: 100%; height: 100%; }
+  .about__photo :global(img) { object-fit: cover; }
+  .about__text { display: grid; gap: 18px; justify-items: start; }
+  .about__text p:not(.eyebrow) { color: var(--text-2); max-width: 54ch; font-size: 1.0625rem; }
+  .about__text .btn { margin-top: 8px; }
+  @media (min-width: 768px) {
+    .about { grid-template-columns: 5fr 6fr; gap: clamp(40px, 6vw, 96px); }
+  }
+</style>

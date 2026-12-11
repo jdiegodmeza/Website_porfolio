@@ -1,0 +1,102 @@
+---
+import { Picture } from 'astro:assets';
+import { gallery, categories } from '../data/photos';
+import { fit, responsive } from '../lib/images';
+import Lightbox from './Lightbox.astro';
+
+const SIZES = {
+  wide: '(min-width: 768px) min(66vw, 940px), 100vw',
+  tall: '(min-width: 768px) min(33vw, 460px), 50vw',
+};
+const WIDTHS = { wide: [640, 960, 1280, 1600, 1920], tall: [400, 600, 800, 1000, 1200] };
+
+const fmtDate = (d: string) =>
+  new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+
+const items = await Promise.all(
+  gallery.map(async (p) => ({ ...p, large: await responsive(p.image, [960, 1440, 1920, 2560]), when: fmtDate(p.date) })),
+);
+---
+<section id="work" class="section work" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="work-title">Recent shows</h2>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter photos by category">
+      {categories.map((c, i) => (
+        <button type="button" class="pill" data-filter={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}</button>
+      ))}
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+
+    <ul class="grid" data-gallery>
+      {items.map((p, i) => (
+        <li class={`tile tile--${p.layout}`} data-category={p.category}>
+          <button type="button" class="tile__btn" data-index={i}
+            data-avif={p.large.avif} data-webp={p.large.webp} data-src={p.large.fallback}
+            data-w={p.large.width} data-h={p.large.height}
+            data-alt={p.alt} data-caption={`${p.event} · ${p.when}`}
+            aria-label={`View larger: ${p.alt}`}>
+            <Picture src={p.image} alt={p.alt} formats={['avif', 'webp']}
+              widths={fit(p.image, WIDTHS[p.layout])} sizes={SIZES[p.layout]}
+              loading="lazy" decoding="async" draggable="false" />
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <p class="work__more"><a class="text-link" href="#contact">Ask for a full set from a similar event</a></p>
+  </div>
+</section>
+
+<Lightbox />
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .pill {
+    min-height: 44px; padding: 8px 20px; border-radius: 999px;
+    background: transparent; border: 1px solid var(--border-strong); color: var(--text-2);
+    font-weight: 500; font-size: .9375rem; transition: background-color .15s, color .15s, border-color .15s;
+  }
+  .pill:hover { border-color: var(--text-3); color: var(--text); }
+  .pill[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+  .grid {
+    list-style: none; padding: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense;
+    gap: 8px;
+  }
+  .tile { min-width: 0; display: flex; }
+  .tile--wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .tile--tall { aspect-ratio: 4 / 5; }
+  .tile__btn {
+    flex: 1; display: block; width: 100%; padding: 0; border: 0;
+    background: var(--placeholder); cursor: zoom-in; overflow: hidden; border-radius: 2px;
+  }
+  .tile :global(picture), .tile :global(img) { width: 100%; height: 100%; }
+  .tile :global(img) {
+    object-fit: cover; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none;
+    transition: transform .5s ease, opacity .2s;
+  }
+  @media (hover: hover) {
+    .tile__btn:hover :global(img) { transform: scale(1.02); opacity: .92; }
+  }
+
+  @media (max-width: 767px) {
+    .tile--fill { grid-column: span 2; aspect-ratio: 16 / 9; }
+  }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    /* A 16:9 tile next to a 4:5 tile stretches to the row height so rows stay flush. */
+    .tile--wide { align-self: stretch; width: 100%; min-width: 0; }
+  }
+
+  .work__more { margin-top: 32px; }
+</style>
+
+<script>
+  import { initGallery } from '../scripts/gallery';
+  initGallery();
+</script>

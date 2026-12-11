@@ -1,0 +1,14 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container">
+    <p>© {year} {site.businessName} · {site.city}, {site.country} · Available to travel</p>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--border); padding-block: 28px; }
+  .footer p { color: var(--muted); font-size: .875rem; }
+</style>

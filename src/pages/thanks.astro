@@ -1,0 +1,19 @@
+---
+// Only seen if JavaScript is off: Netlify sends the form here after submitting.
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title={`Thanks | ${site.businessName}`} noindex>
+  <main id="main" class="container thanks">
+    <p class="eyebrow">Message sent</p>
+    <h1>Thanks, your inquiry is in.</h1>
+    <p>I'll get back to you within 24 hours.</p>
+    <a class="btn btn--secondary" href="/">Back to the site</a>
+  </main>
+</Base>
+
+<style>
+  .thanks { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 20px; }
+  .thanks h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+  .thanks p:not(.eyebrow) { color: var(--text-2); }
+</style>
